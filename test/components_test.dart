@@ -110,4 +110,33 @@ void main() {
     );
     expect(data.colors, same(SerenityColors.highContrastDark));
   });
+
+  testWidgets('pushes and pops pages with the shared route', (tester) async {
+    await tester.pumpWidget(
+      SerenityApp(
+        title: 'test',
+        home: Builder(
+          builder: (context) => SerenityScaffold(
+            title: 'First',
+            body: SerenityButton(
+              label: 'Open',
+              onPressed: () => Navigator.of(context).push(
+                SerenityPageRoute<void>(
+                  builder: (_) =>
+                      const SerenityScaffold(title: 'Second', body: SizedBox()),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Second'), findsOneWidget);
+
+    Navigator.of(tester.element(find.text('Second'))).pop();
+    await tester.pumpAndSettle();
+    expect(find.text('First'), findsOneWidget);
+  });
 }
