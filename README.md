@@ -14,7 +14,7 @@ dependencies:
   serenity_ui:
     git:
       url: https://github.com/serenityapps/design-system
-      ref: v0.1.0
+      ref: <commit sha>
 ```
 
 ```dart
