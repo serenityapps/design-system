@@ -1,5 +1,10 @@
 # serenity_ui
 
+> **Moved to [serenityapps/kit](https://github.com/serenityapps/kit/tree/main/packages/serenity_ui) (`packages/serenity_ui`).**
+> Development continues there, with history kept. This repo is no longer updated and will be archived; old SHAs
+> stay fetchable, so existing pins keep resolving. Depend on the kit instead:
+> `serenity_ui: {git: {url: https://github.com/serenityapps/kit, ref: <kit main SHA>, path: packages/serenity_ui}}`
+
 The shared design system for every [serenityapps](https://github.com/serenityapps) app:
 color, type and spacing tokens, a theme that follows the system's light, dark
 and high-contrast settings, and accessible components. Built on Flutter's
